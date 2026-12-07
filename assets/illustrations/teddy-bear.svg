@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+  <defs>
+    <linearGradient id="fur" x1="45" y1="35" x2="150" y2="175" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF9F5"/>
+      <stop offset="1" stop-color="#EAD4C9"/>
+    </linearGradient>
+    <linearGradient id="bow" x1="84" y1="82" x2="119" y2="100" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F5C4D3"/>
+      <stop offset="1" stop-color="#D98BA9"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#A96F83" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="62" cy="48" r="20" fill="url(#fur)"/>
+    <circle cx="138" cy="48" r="20" fill="url(#fur)"/>
+    <circle cx="62" cy="49" r="9" fill="#F3D9D5" stroke="none"/>
+    <circle cx="138" cy="49" r="9" fill="#F3D9D5" stroke="none"/>
+    <path d="M100 30c-31 0-52 22-52 52 0 29 22 48 52 48s52-19 52-48c0-30-21-52-52-52Z" fill="url(#fur)"/>
+    <path d="M77 89c0-9 6-15 13-15s12 6 12 15"/>
+    <path d="M111 89c0-9 6-15 13-15s12 6 12 15"/>
+    <ellipse cx="100" cy="101" rx="23" ry="17" fill="#FFF9F5"/>
+    <path d="m96 96 4-3 4 3-4 5-4-5Z" fill="#A96F83"/>
+    <path d="M100 101c-2 5-7 6-10 3m10-3c2 5 7 6 10 3"/>
+    <path d="M72 121c-18 0-31 14-31 32 0 13 10 22 25 22 10 0 19-4 27-10h14c8 6 17 10 27 10 15 0 25-9 25-22 0-18-13-32-31-32H72Z" fill="url(#fur)"/>
+    <path d="M47 139c-18 3-26 17-21 30 4 10 16 13 27 7m100-37c18 3 26 17 21 30-4 10-16 13-27 7" fill="url(#fur)"/>
+    <path d="M73 166c-13 7-18 16-13 23 7 7 20 4 31-5m36-18c13 7 18 16 13 23-7 7-20 4-31-5" fill="url(#fur)"/>
+    <path d="m83 128 17 10 17-10-5 19H88l-5-19Z" fill="url(#bow)"/>
+    <circle cx="100" cy="138" r="5" fill="#D98BA9"/>
+  </g>
+</svg>

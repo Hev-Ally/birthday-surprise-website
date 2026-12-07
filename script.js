@@ -76,47 +76,125 @@ if (requiredElements.some(element => !element)) {
 // 3. FLOATING HEARTS
 // ========================================
 
-const heartSymbols = ["♡", "♥", "💕", "💗", "💖"];
-
 function createHeart() {
 
     if (!heartsContainer) return;
 
-    const heart = document.createElement("span");
+    const heart = document.createElement("img");
 
     heart.classList.add("heart");
-
-    heart.textContent =
-        heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+    heart.src = "assets/illustrations/glass-heart.svg";
+    heart.alt = "";
+    heart.setAttribute("aria-hidden", "true");
 
     heart.style.left = Math.random() * 100 + "%";
-    heart.style.fontSize = (15 + Math.random() * 25) + "px";
-    heart.style.animationDuration = (5 + Math.random() * 6) + "s";
+    heart.style.width = (16 + Math.random() * 14) + "px";
+    heart.style.height = heart.style.width;
+    heart.style.setProperty("--float-duration", (11 + Math.random() * 7) + "s");
 
     heartsContainer.appendChild(heart);
 
     setTimeout(() => {
         heart.remove();
-    }, 11000);
+    }, 19000);
 }
 
-setInterval(createHeart, 500);
+function createPetal() {
+
+    if (!heartsContainer) return;
+
+    const petal = document.createElement("span");
+
+    petal.classList.add("petal");
+    petal.setAttribute("aria-hidden", "true");
+    petal.style.left = Math.random() * 100 + "%";
+    petal.style.setProperty("--petal-width", (8 + Math.random() * 6) + "px");
+    petal.style.setProperty("--petal-height", (13 + Math.random() * 9) + "px");
+    petal.style.setProperty("--petal-drift", (Math.random() * 120 - 60) + "px");
+    petal.style.setProperty("--petal-spin", (Math.random() * 420 - 210) + "deg");
+    petal.style.setProperty("--petal-duration", (11 + Math.random() * 7) + "s");
+
+    heartsContainer.appendChild(petal);
+
+    setTimeout(() => {
+        petal.remove();
+    }, 19000);
+}
+
+const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+let ambientEffectTimers = [];
+
+function syncAmbientEffects() {
+    ambientEffectTimers.forEach(timer => clearInterval(timer));
+    ambientEffectTimers = [];
+
+    if (motionPreference.matches || !heartsContainer) {
+        heartsContainer?.querySelectorAll(".heart, .petal").forEach(item => item.remove());
+        return;
+    }
+
+    const isSmallScreen = window.matchMedia("(max-width: 520px)").matches;
+
+    ambientEffectTimers.push(
+        setInterval(createHeart, isSmallScreen ? 2800 : 1900),
+        setInterval(createPetal, isSmallScreen ? 4600 : 3200)
+    );
+}
+
+syncAmbientEffects();
+motionPreference.addEventListener("change", syncAmbientEffects);
 
 
 // ========================================
 // 4. NAVIGATION HELPER
 // ========================================
 
+
+
 function showSection(sectionToShow, sectionToHide) {
 
-    sectionToHide.classList.add("hidden");
-    sectionToShow.classList.remove("hidden");
+    if (!sectionToShow || !sectionToHide) {
+        console.error("Hindi makita ang section na lilipatan.");
+        return;
+    }
+
+    const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (prefersReducedMotion) {
+        sectionToHide.classList.add("hidden");
+        sectionToHide.classList.remove("chapter-enter", "chapter-exit");
+        sectionToShow.classList.remove("chapter-enter", "chapter-exit");
+        sectionToShow.classList.remove("hidden");
+    } else {
+        // Hintayin munang matapos ang fade-out bago ipakita ang susunod na page.
+        const finishTransition = (event) => {
+            if (event.target !== sectionToHide) return;
+
+            sectionToHide.removeEventListener("animationend", finishTransition);
+            sectionToHide.classList.add("hidden");
+            sectionToHide.classList.remove("chapter-exit");
+
+            sectionToShow.classList.remove("hidden");
+            void sectionToShow.offsetWidth;
+            sectionToShow.classList.add("chapter-enter");
+        };
+
+        sectionToHide.addEventListener("animationend", finishTransition);
+
+        // Simulan ang fade-out ng kasalukuyang page.
+        sectionToHide.classList.remove("chapter-enter");
+        sectionToHide.classList.add("chapter-exit");
+    }
 
     window.scrollTo({
         top: 0,
-        behavior: "smooth"
+        behavior: prefersReducedMotion ? "auto" : "smooth"
     });
 }
+
+
 
 
 // ========================================
@@ -310,7 +388,7 @@ function checkAnswer(selectedIndex) {
         score++;
 
         quizFeedback.textContent =
-            "Tama! Ang galing mo, naaalala mo ang alaala natin! 💗";
+            "Tama! Ang galing mo, naaalala mo ang alaala natin! ❦";
 
     } else {
 
@@ -365,22 +443,22 @@ function showQuizResult() {
     quizResult.classList.remove("hidden");
 
     finalScore.textContent =
-        `Nakuha mo ang ${score} sa ${quizQuestions.length} na tanong! 💗`;
+        `Nakuha mo ang ${score} sa ${quizQuestions.length} na tanong! ❦`;
 
     if (score === 5) {
 
         finalMessage.textContent =
-            "Perfect score! Talagang kabisado mo ang mga alaala natin. Mahal na mahal kita! 🥰";
+            "Perfect score! Talagang kabisado mo ang mga alaala natin. Mahal na mahal kita! ❦";
 
     } else if (score >= 3) {
 
         finalMessage.textContent =
-            "Ang galing mo! Marami kang naaalalang espesyal na sandali natin. Marami pa tayong alaalang bubuuin. 💕";
+            "Ang galing mo! Marami kang naaalalang espesyal na sandali natin. Marami pa tayong alaalang bubuuin. ♡";
 
     } else {
 
         finalMessage.textContent =
-            "Hindi man lahat ay naalala mo, walang quiz na makakasukat sa halaga mo sa akin. Gumawa pa tayo ng maraming alaala! ❤️";
+            "Hindi man lahat ay naalala mo, walang quiz na makakasukat sa halaga mo sa akin. Gumawa pa tayo ng maraming alaala! ♡";
 
     }
 
@@ -428,28 +506,34 @@ const gameComplete = document.getElementById("gameComplete");
 // Six pairs with their own sweet messages
 const memoryCards = [
     {
-        symbol: "💗",
-        message: "Ikaw ang isa sa pinakamagandang nangyari sa buhay ko. 💗"
+        symbol: "heart",
+        illustration: "assets/illustrations/glass-heart.svg",
+        message: "Ikaw ang isa sa pinakamagandang nangyari sa buhay ko. ♡"
     },
     {
-        symbol: "💌",
-        message: "Bawat mensaheng natatanggap ko mula sa'yo ay nagpapasaya sa akin. 💌"
+        symbol: "letter",
+        illustration: "assets/illustrations/love-envelope.svg",
+        message: "Bawat mensaheng natatanggap ko mula sa'yo ay nagpapasaya sa akin. ♡"
     },
     {
-        symbol: "🧸",
-        message: "Gusto kong maging pahinga mo sa mga araw na pagod ka na. 🧸"
+        symbol: "teddy",
+        illustration: "assets/illustrations/teddy-bear.svg",
+        message: "Gusto kong maging pahinga mo sa mga araw na pagod ka na. ♡"
     },
     {
-        symbol: "🌷",
-        message: "Kasing-ganda ng bulaklak ang ngiti mo sa paningin ko. 🌷"
+        symbol: "flower",
+        illustration: "assets/illustrations/pressed-flower.svg",
+        message: "Kasing-ganda ng bulaklak ang ngiti mo sa paningin ko. ♡"
     },
     {
-        symbol: "⭐",
-        message: "Ikaw ang paborito kong bituin sa mundong ito. ⭐"
+        symbol: "puzzle",
+        illustration: "assets/illustrations/puzzle-pieces.svg",
+        message: "Ikaw ang paborito kong bituin sa mundong ito. ♡"
     },
     {
-        symbol: "🎀",
-        message: "Ikaw ang pinakamagandang regalo na dumating sa buhay ko. 🎀"
+        symbol: "bow",
+        illustration: "assets/illustrations/satin-bow.svg",
+        message: "Ikaw ang pinakamagandang regalo na dumating sa buhay ko. ♡"
     }
 ];
 
@@ -490,7 +574,7 @@ function createMemoryGame() {
 
     if (matchedPairsDisplay) {
         matchedPairsDisplay.textContent =
-            "Nakahanap na: 0 sa 6 na pares 💗";
+            "Nakahanap na: 0 sa 6 na pares ♡";
     }
 
     if (gameInstructions) {
@@ -523,8 +607,8 @@ function createMemoryGame() {
         button.dataset.index = index;
 
         button.innerHTML = `
-            <span class="memory-card-front">♡</span>
-            <span class="memory-card-back">${card.symbol}</span>
+            <span class="memory-card-front"><svg class="memory-card-front-icon" aria-hidden="true"><use href="assets/illustrations/interface-icons.svg#heart"></use></svg></span>
+            <span class="memory-card-back"><img class="memory-card-art" src="${card.illustration}" alt=""></span>
         `;
 
         button.addEventListener("click", function () {
@@ -568,7 +652,7 @@ function checkMemoryMatch() {
 
         if (matchedPairsDisplay) {
             matchedPairsDisplay.textContent =
-                `Nakahanap na: ${matchedPairs} sa 6 na pares 💗`;
+                `Nakahanap na: ${matchedPairs} sa 6 na pares ♡`;
         }
 
         const matchedCard = memoryCards.find(
@@ -608,7 +692,7 @@ function checkMemoryMatch() {
 function finishMemoryGame() {
     if (gameInstructions) {
         gameInstructions.textContent =
-            "Nahanap mo na ang lahat ng pares! Ang galing mo, love! 🥰";
+            "Nahanap mo na ang lahat ng pares! Ang galing mo, love! ❦";
     }
 
     if (gameComplete) {
