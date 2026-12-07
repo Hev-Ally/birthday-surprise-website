@@ -1,0 +1,695 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Pacifico&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Nunito', sans-serif;
+    background: linear-gradient(135deg, #fff0f6, #ffe0ed, #ffd1e3);
+    overflow-x: hidden;
+    color: #a94f78;
+}
+
+/* Floating Hearts */
+
+.hearts-container {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.heart {
+    position: absolute;
+    bottom: -50px;
+    color: #f28bb5;
+    opacity: 0.65;
+    animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 0.7;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Main Screen */
+
+.welcome-screen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    position: relative;
+    z-index: 1;
+}
+
+.welcome-card {
+    width: 100%;
+    max-width: 470px;
+    padding: 45px 30px;
+    background: rgba(255, 255, 255, 0.82);
+    border: 2px solid white;
+    border-radius: 35px;
+    text-align: center;
+    box-shadow: 0 15px 50px rgba(210, 104, 151, 0.18);
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.top-decoration {
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.bear {
+    font-size: 85px;
+    margin-bottom: 15px;
+    animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+.small-text {
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: #d77da2;
+    margin-bottom: 12px;
+}
+
+h1 {
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(32px, 8vw, 45px);
+    color: #df76a2;
+    margin-bottom: 15px;
+}
+
+.description {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #a96c85;
+    max-width: 320px;
+    margin: 0 auto 20px;
+}
+
+.pink-divider {
+    color: #f2a0c1;
+    letter-spacing: 8px;
+    margin: 20px 0;
+}
+
+.question {
+    font-size: 15px;
+    font-weight: 800;
+    margin-bottom: 22px;
+    color: #c66c92;
+}
+
+/* Button */
+
+.start-button {
+    border: none;
+    padding: 16px 30px;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #f5a1c2, #e978a7);
+    color: white;
+    font-family: 'Nunito', sans-serif;
+    font-size: 15px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(225, 110, 157, 0.3);
+    transition: 0.3s ease;
+}
+
+.start-button:hover {
+    transform: translateY(-4px) scale(1.04);
+    box-shadow: 0 12px 25px rgba(225, 110, 157, 0.4);
+}
+
+.start-button:active {
+    transform: scale(0.96);
+}
+
+.footer-text {
+    font-size: 12px;
+    color: #c58ba4;
+    margin-top: 30px;
+}
+
+/* Mobile */
+
+@media (max-width: 480px) {
+    .welcome-card {
+        padding: 35px 22px;
+        border-radius: 28px;
+    }
+
+    .bear {
+        font-size: 72px;
+    }
+
+    .description {
+        font-size: 14px;
+    }
+}
+
+/* HIDDEN SECTION */
+.hidden {
+    display: none !important;
+}
+
+/* LOVE STORY SECTION */
+.love-story {
+    max-width: 650px;
+    margin: 30px auto;
+    padding: 40px 30px;
+}
+
+.section-heading {
+    font-size: 19px;
+    color: #d8759e;
+    margin: 20px 0;
+    text-align: center;
+}
+
+/* MEMORY GALLERY */
+.memory-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.memory-card {
+    background: #fff0f6;
+    border: 2px solid #ffe0ed;
+    border-radius: 18px;
+    padding: 12px;
+    text-align: center;
+}
+
+.photo-placeholder {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffe0ed;
+    border-radius: 13px;
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.memory-card h3 {
+    font-size: 13px;
+    color: #c66c92;
+    margin-bottom: 7px;
+}
+
+.memory-card p {
+    font-size: 11px;
+    line-height: 1.5;
+    color: #a96c85;
+}
+
+.story-ending {
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 25px auto;
+    max-width: 450px;
+    color: #a96c85;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 520px) {
+    .love-story {
+        padding: 30px 18px;
+    }
+
+    .memory-gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .memory-card {
+        max-width: 280px;
+        width: 100%;
+        margin: auto;
+    }
+}
+
+
+/* ========================================
+   CHAPTER 03 - COUPLE QUIZ
+======================================== */
+
+.quiz-progress {
+    background: #fff0f6;
+    border-radius: 30px;
+    padding: 12px;
+    margin: 20px 0;
+}
+
+.quiz-progress p {
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    color: #d8759e;
+}
+
+.quiz-card {
+    background: #fff8fb;
+    border: 2px solid #ffe0ed;
+    border-radius: 22px;
+    padding: 25px 18px;
+    margin: 20px 0;
+}
+
+.quiz-card h2 {
+    font-size: 18px;
+    line-height: 1.6;
+    color: #bd648c;
+    margin-bottom: 22px;
+}
+
+.quiz-options {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+}
+
+.quiz-option {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #f8c9dc;
+    border-radius: 15px;
+    background: white;
+    color: #a94f78;
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.quiz-option:hover:not(:disabled) {
+    background: #fff0f6;
+    transform: translateY(-2px);
+}
+
+.quiz-option:disabled {
+    cursor: default;
+    opacity: 1;
+}
+
+.quiz-option.correct {
+    background: #e5f8e9;
+    border-color: #8acb9a;
+    color: #397b4b;
+}
+
+.quiz-option.wrong {
+    background: #ffe8ec;
+    border-color: #e99aaa;
+    color: #b34f68;
+}
+
+.quiz-feedback {
+    min-height: 28px;
+    margin-top: 18px;
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.6;
+    color: #c66c92;
+}
+
+#quizResult {
+    background: #fff0f6;
+    border-radius: 20px;
+    padding: 25px 18px;
+    margin-top: 20px;
+}
+
+#quizResult h2 {
+    font-family: 'Pacifico', cursive;
+    font-size: 25px;
+    color: #df76a2;
+    margin-bottom: 15px;
+}
+
+#finalScore,
+#finalMessage {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #a96c85;
+    margin-top: 12px;
+}
+
+@media (max-width: 480px) {
+    .quiz-card {
+        padding: 20px 14px;
+    }
+
+    .quiz-card h2 {
+        font-size: 16px;
+    }
+
+    .quiz-option {
+        font-size: 13px;
+    }
+}
+
+
+/* ========================================
+   CHAPTER 04 - LOVE LETTER
+======================================== */
+
+.love-letter {
+    background: #fff8fb;
+    border: 2px solid #ffe0ed;
+    border-radius: 22px;
+    padding: 30px 25px;
+    margin: 25px 0;
+    text-align: left;
+    box-shadow: 0 8px 25px rgba(216, 117, 158, 0.08);
+    position: relative;
+}
+
+.love-letter p {
+    color: #98647b;
+    font-size: 15px;
+    line-height: 2;
+    margin-bottom: 20px;
+}
+
+.love-letter p:first-child {
+    color: #d8759e;
+    font-size: 20px;
+    font-weight: 900;
+}
+
+.love-letter .letter-signature {
+    color: #d8759e;
+    font-family: 'Pacifico', cursive;
+    font-size: 22px;
+    text-align: right;
+    margin-top: 30px;
+    margin-bottom: 0;
+}
+
+#letterSection .top-decoration {
+    margin-bottom: 15px;
+}
+
+@media (max-width: 480px) {
+    .love-letter {
+        padding: 22px 18px;
+    }
+
+    .love-letter p {
+        font-size: 14px;
+    }
+
+    .love-letter .letter-signature {
+        font-size: 19px;
+    }
+}
+
+
+/* ========================================
+   CHAPTER 05 - MEMORY GAME
+======================================== */
+
+.memory-game-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    max-width: 480px;
+    margin: 30px auto;
+}
+
+.memory-card {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border: 2px solid #ffd6e5;
+    border-radius: 18px;
+    background: linear-gradient(145deg, #ffe6ef, #fff5f9);
+    box-shadow: 0 5px 12px rgba(216, 117, 158, 0.12);
+    cursor: pointer;
+    transition: transform 0.25s, background 0.25s;
+    font-size: 35px;
+    overflow: hidden;
+}
+
+.memory-card:hover {
+    transform: translateY(-4px);
+}
+
+.memory-card-front,
+.memory-card-back {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.2s, transform 0.25s;
+}
+
+.memory-card-front {
+    color: #d8759e;
+    font-size: 42px;
+}
+
+.memory-card-back {
+    opacity: 0;
+    transform: scale(0.5);
+}
+
+.memory-card.flipped {
+    background: #fff;
+    border-color: #e99abb;
+}
+
+.memory-card.flipped .memory-card-front {
+    opacity: 0;
+    transform: scale(0.5);
+}
+
+.memory-card.flipped .memory-card-back {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.memory-card.matched {
+    background: #ffe6ef;
+    border-color: #e99abb;
+    cursor: default;
+    opacity: 0.75;
+}
+
+.memory-card.matched:hover {
+    transform: none;
+}
+
+#matchedPairs {
+    color: #d8759e;
+    font-weight: 800;
+    margin: 15px 0;
+}
+
+#pairMessage {
+    background: #fff0f6;
+    border: 1px solid #ffd6e5;
+    border-radius: 16px;
+    padding: 18px;
+    margin: 20px auto;
+    color: #98647b;
+    line-height: 1.7;
+}
+
+#gameComplete {
+    background: #fff0f6;
+    border: 2px solid #ffd6e5;
+    border-radius: 22px;
+    padding: 28px 20px;
+    margin-top: 25px;
+    animation: popIn 0.5s ease;
+}
+
+@keyframes popIn {
+    from {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media (max-width: 480px) {
+    .memory-game-grid {
+        gap: 9px;
+    }
+
+    .memory-card {
+        border-radius: 13px;
+        font-size: 28px;
+    }
+}
+
+
+/* ========================================
+   ANIMATED GIFT BOX REVEAL
+======================================== */
+
+.gift-box-container {
+    margin: 30px auto;
+    text-align: center;
+}
+
+.gift-box-instruction {
+    color: #d8759e;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.gift-box-button {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    padding: 15px;
+    transition: transform 0.3s ease;
+    animation: giftBounce 1.5s infinite ease-in-out;
+}
+
+.gift-box-button:hover {
+    transform: scale(1.15);
+}
+
+.gift-box-emoji {
+    display: inline-block;
+    font-size: 100px;
+    filter: drop-shadow(0 8px 8px rgba(216, 117, 158, 0.2));
+}
+
+.gift-box-button.gift-opened {
+    animation: giftOpening 0.8s ease forwards;
+    pointer-events: none;
+}
+
+@keyframes giftBounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes giftOpening {
+    0% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+    }
+    40% {
+        transform: scale(1.3) rotate(-12deg);
+    }
+    70% {
+        transform: scale(1.5) rotate(12deg);
+    }
+    100% {
+        transform: scale(0.2) rotate(25deg);
+        opacity: 0;
+    }
+}
+
+/* SURPRISE MESSAGE */
+
+.gift-reveal {
+    background: linear-gradient(145deg, #fff0f6, #fff8fb);
+    border: 2px solid #ffd6e5;
+    border-radius: 22px;
+    padding: 28px 22px;
+    margin: 25px auto;
+    box-shadow: 0 8px 25px rgba(216, 117, 158, 0.12);
+}
+
+.gift-reveal h2 {
+    color: #d8759e;
+    margin-bottom: 18px;
+}
+
+.gift-reveal h3 {
+    color: #d8759e;
+    margin-top: 25px;
+    font-size: 22px;
+}
+
+.gift-reveal p {
+    color: #98647b;
+    line-height: 1.8;
+    margin: 15px 0;
+}
+
+.gift-reveal-show {
+    animation: giftRevealAnimation 0.8s ease forwards;
+}
+
+@keyframes giftRevealAnimation {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (max-width: 480px) {
+    .gift-box-emoji {
+        font-size: 85px;
+    }
+
+    .gift-reveal {
+        padding: 23px 17px;
+    }
+}
