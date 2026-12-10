@@ -13,6 +13,10 @@ const heartsContainer = document.getElementById("heartsContainer");
 
 const startButton = document.getElementById("startButton");
 const welcomeSection = document.getElementById("welcomeSection");
+const backgroundMusic = document.getElementById("backgroundMusic");
+const musicWidget = document.getElementById("musicWidget");
+const musicControlButton = document.getElementById("musicControlButton");
+const musicStatus = document.getElementById("musicStatus");
 
 const loveStorySection = document.getElementById("loveStory");
 const nextChapterButton = document.getElementById("nextChapterButton");
@@ -103,6 +107,11 @@ function createPetal() {
 
     if (!heartsContainer) return;
 
+    const isSmallScreen = window.matchMedia("(max-width: 520px)").matches;
+    const petalLimit = isSmallScreen ? 2 : 4;
+
+    if (heartsContainer.querySelectorAll(".petal").length >= petalLimit) return;
+
     const petal = document.createElement("span");
 
     petal.classList.add("petal");
@@ -121,6 +130,42 @@ function createPetal() {
     }, 19000);
 }
 
+function createButterfly() {
+    if (!heartsContainer || motionPreference.matches) return;
+
+    const isSmallScreen = window.matchMedia("(max-width: 520px)").matches;
+    const butterflyLimit = isSmallScreen ? 1 : 2;
+
+    if (heartsContainer.querySelectorAll(".butterfly").length >= butterflyLimit) return;
+
+    const butterfly = document.createElement("span");
+    const artwork = document.createElement("img");
+    const flightDistance = (isSmallScreen ? 90 : 130) + Math.random() * (isSmallScreen ? 45 : 100);
+    const flightDirection = Math.random() < 0.5 ? -1 : 1;
+    const flightX = flightDistance * flightDirection;
+
+    butterfly.classList.add("butterfly");
+    butterfly.setAttribute("aria-hidden", "true");
+    butterfly.style.left = (3 + Math.random() * 94) + "%";
+    butterfly.style.top = (12 + Math.random() * 74) + "vh";
+    butterfly.style.width = (isSmallScreen ? 25 : 30) + Math.random() * (isSmallScreen ? 5 : 10) + "px";
+    butterfly.style.setProperty("--flight-1", `${flightX * 0.22}px`);
+    butterfly.style.setProperty("--flight-2", `${flightX * 0.5}px`);
+    butterfly.style.setProperty("--flight-3", `${flightX * 0.78}px`);
+    butterfly.style.setProperty("--flight-4", `${flightX}px`);
+    butterfly.style.setProperty("--flight-duration", (16 + Math.random() * 7) + "s");
+
+    artwork.classList.add("butterfly-art");
+    artwork.src = "assets/illustrations/butterfly.svg";
+    artwork.alt = "";
+    butterfly.appendChild(artwork);
+    butterfly.addEventListener("animationend", event => {
+        if (event.target === butterfly) butterfly.remove();
+    }, { once: true });
+
+    heartsContainer.appendChild(butterfly);
+}
+
 const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
 let ambientEffectTimers = [];
 
@@ -129,7 +174,7 @@ function syncAmbientEffects() {
     ambientEffectTimers = [];
 
     if (motionPreference.matches || !heartsContainer) {
-        heartsContainer?.querySelectorAll(".heart, .petal").forEach(item => item.remove());
+        heartsContainer?.querySelectorAll(".heart, .petal, .butterfly").forEach(item => item.remove());
         return;
     }
 
@@ -137,12 +182,352 @@ function syncAmbientEffects() {
 
     ambientEffectTimers.push(
         setInterval(createHeart, isSmallScreen ? 2800 : 1900),
-        setInterval(createPetal, isSmallScreen ? 4600 : 3200)
+        setInterval(createPetal, isSmallScreen ? 6000 : 4200),
+        setInterval(createButterfly, isSmallScreen ? 11000 : 8000)
     );
 }
 
 syncAmbientEffects();
 motionPreference.addEventListener("change", syncAmbientEffects);
+
+
+// ========================================
+// 3A. INTERACTIVE ROMANTIC ILLUSTRATIONS
+// ========================================
+
+function createIllustrationBurst(illustration, effect) {
+    if (motionPreference.matches) return;
+
+    const target = illustration.parentElement;
+    if (!target) return;
+
+    target.classList.add("illustration-interaction-target");
+
+    const illustrationRect = illustration.getBoundingClientRect();
+    const targetRect = target.getBoundingClientRect();
+    const originX = illustrationRect.left - targetRect.left + illustrationRect.width / 2;
+    const originY = illustrationRect.top - targetRect.top + illustrationRect.height / 2;
+    const directions = effect === "heart"
+        ? [[-24, -19], [0, -28], [24, -18], [-21, 14], [22, 15]]
+        : [[-18, -16], [18, -20], [-20, 12], [21, 13]];
+    const remainingParticles = 18 - document.querySelectorAll(".illustration-particle").length;
+
+    if (remainingParticles <= 0) return;
+
+    directions.slice(0, remainingParticles).forEach(([x, y]) => {
+        const particle = effect === "heart"
+            ? document.createElement("img")
+            : document.createElement("span");
+
+        particle.classList.add(
+            "illustration-particle",
+            effect === "heart" ? "illustration-particle-heart" : "illustration-particle-sparkle"
+        );
+
+        if (effect === "heart") {
+            particle.src = "assets/illustrations/glass-heart.svg";
+            particle.alt = "";
+        } else {
+            particle.textContent = "✧";
+        }
+
+        particle.setAttribute("aria-hidden", "true");
+        particle.style.left = `${originX}px`;
+        particle.style.top = `${originY}px`;
+        particle.style.setProperty("--particle-x", `${x}px`);
+        particle.style.setProperty("--particle-y", `${y}px`);
+        particle.style.setProperty("--particle-rotate", `${x > 0 ? 24 : -24}deg`);
+        particle.addEventListener("animationend", () => particle.remove(), { once: true });
+        target.appendChild(particle);
+    });
+}
+
+function setupInteractiveIllustrations() {
+    const illustrationTypes = [
+        [".heart-illustration", "Heart illustration"],
+        [".teddy-illustration", "Teddy bear illustration"],
+        [".flower-illustration", "Flower illustration"],
+        [".envelope-illustration", "Love letter envelope illustration"]
+    ];
+
+    illustrationTypes.forEach(([selector, label]) => {
+        document.querySelectorAll(selector).forEach(illustration => {
+            illustration.classList.add("interactive-illustration");
+            illustration.removeAttribute("aria-hidden");
+            illustration.setAttribute("role", "button");
+            illustration.setAttribute("tabindex", "0");
+            illustration.setAttribute("aria-label", label);
+
+            const playReaction = () => {
+                illustration.classList.remove("is-reacting");
+                void illustration.offsetWidth;
+                illustration.classList.add("is-reacting");
+
+                if (illustration.classList.contains("heart-illustration")) {
+                    createIllustrationBurst(illustration, "heart");
+                } else if (
+                    illustration.classList.contains("envelope-illustration") ||
+                    illustration.classList.contains("flower-illustration") ||
+                    illustration.classList.contains("teddy-illustration")
+                ) {
+                    createIllustrationBurst(illustration, "sparkle");
+                }
+            };
+
+            illustration.addEventListener("click", playReaction);
+            illustration.addEventListener("keydown", event => {
+                if (event.key !== "Enter" && event.key !== " ") return;
+                event.preventDefault();
+                playReaction();
+            });
+
+            illustration.addEventListener("animationend", event => {
+                if (event.target === illustration) {
+                    illustration.classList.remove("is-reacting");
+                }
+            });
+        });
+    });
+}
+
+setupInteractiveIllustrations();
+
+
+// ========================================
+// 3B. ONE-TIME SCROLL REVEALS
+// ========================================
+
+let scrollRevealObserver = null;
+
+function observeScrollRevealElements(elements, revealClass = "scroll-reveal") {
+    Array.from(elements).forEach(element => {
+        element.classList.add(revealClass);
+
+        if (motionPreference.matches || typeof IntersectionObserver === "undefined") {
+            element.classList.add("is-revealed");
+            return;
+        }
+
+        if (!scrollRevealObserver) {
+            scrollRevealObserver = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) return;
+
+                    entry.target.classList.add("is-revealed");
+                    scrollRevealObserver.unobserve(entry.target);
+                });
+            }, {
+                threshold: 0.12,
+                rootMargin: "0px 0px -24px 0px"
+            });
+        }
+
+        if (!element.classList.contains("is-revealed")) {
+            scrollRevealObserver.observe(element);
+        }
+    });
+}
+
+function setupScrollReveals() {
+    observeScrollRevealElements(
+        document.querySelectorAll(".top-decoration, .photo-placeholder, .final-transition")
+    );
+}
+
+setupScrollReveals();
+
+motionPreference.addEventListener("change", () => {
+    if (!motionPreference.matches) return;
+
+    scrollRevealObserver?.disconnect();
+    document.querySelectorAll(".scroll-reveal, .game-card-reveal").forEach(element => {
+        element.classList.add("is-revealed");
+    });
+});
+
+
+// ========================================
+// 3C. BACKGROUND MUSIC
+// ========================================
+
+const MUSIC_DEFAULT_VOLUME = 0.35;
+let musicFadeFrame = null;
+let musicFadeToken = 0;
+let musicVolumePrepared = false;
+let musicAudioContext = null;
+let musicGainNode = null;
+
+function prepareMusicVolumeOutput() {
+    if (!backgroundMusic || musicVolumePrepared) return;
+    musicVolumePrepared = true;
+
+    const originalVolume = backgroundMusic.volume;
+    try {
+        backgroundMusic.volume = MUSIC_DEFAULT_VOLUME;
+        if (Math.abs(backgroundMusic.volume - MUSIC_DEFAULT_VOLUME) < 0.01) {
+            backgroundMusic.volume = MUSIC_DEFAULT_VOLUME;
+            return;
+        }
+        backgroundMusic.volume = originalVolume;
+    } catch (error) {
+        backgroundMusic.volume = originalVolume;
+    }
+
+    const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextConstructor) {
+        backgroundMusic.volume = MUSIC_DEFAULT_VOLUME;
+        return;
+    }
+
+    try {
+        musicAudioContext = new AudioContextConstructor();
+        const musicSource = musicAudioContext.createMediaElementSource(backgroundMusic);
+        musicGainNode = musicAudioContext.createGain();
+        musicGainNode.gain.value = 0;
+        musicSource.connect(musicGainNode);
+        musicGainNode.connect(musicAudioContext.destination);
+        backgroundMusic.volume = 1;
+    } catch (error) {
+        musicAudioContext = null;
+        musicGainNode = null;
+        backgroundMusic.volume = MUSIC_DEFAULT_VOLUME;
+    }
+}
+
+function getMusicVolume() {
+    return musicGainNode ? musicGainNode.gain.value : backgroundMusic.volume;
+}
+
+function setMusicVolume(volume) {
+    if (musicGainNode && musicAudioContext) {
+        musicGainNode.gain.value = volume;
+    } else if (backgroundMusic) {
+        backgroundMusic.volume = volume;
+    }
+}
+
+function cancelMusicFade() {
+    musicFadeToken++;
+    if (musicFadeFrame !== null) {
+        cancelAnimationFrame(musicFadeFrame);
+        musicFadeFrame = null;
+    }
+}
+
+function fadeMusicVolume(targetVolume, duration, onComplete) {
+    cancelMusicFade();
+
+    const fadeToken = musicFadeToken;
+    const initialVolume = getMusicVolume();
+    const fadeStartedAt = performance.now();
+
+    function updateVolume(now) {
+        if (fadeToken !== musicFadeToken) return;
+
+        const progress = Math.min((now - fadeStartedAt) / duration, 1);
+        const easedProgress = progress * progress * (3 - 2 * progress);
+        const volume = initialVolume + (targetVolume - initialVolume) * easedProgress;
+        setMusicVolume(volume);
+
+        if (progress < 1) {
+            musicFadeFrame = requestAnimationFrame(updateVolume);
+        } else {
+            musicFadeFrame = null;
+            onComplete?.();
+        }
+    }
+
+    musicFadeFrame = requestAnimationFrame(updateVolume);
+}
+
+function setMusicControlState(isPlaying) {
+    if (!musicControlButton) return;
+
+    musicControlButton.classList.toggle("is-playing", isPlaying);
+    musicControlButton.classList.toggle("is-paused", !isPlaying);
+    musicControlButton.setAttribute("aria-pressed", String(isPlaying));
+    musicControlButton.setAttribute(
+        "aria-label",
+        isPlaying ? "Pause background music" : "Play background music"
+    );
+    musicControlButton.title = isPlaying ? "Pause background music" : "Play background music";
+}
+
+function clearMusicError() {
+    musicWidget?.classList.remove("has-error");
+    if (musicStatus) musicStatus.textContent = "";
+}
+
+function showMusicError(errorOrMessage) {
+    cancelMusicFade();
+    backgroundMusic?.pause();
+    setMusicControlState(false);
+
+    const message = typeof errorOrMessage === "string"
+        ? errorOrMessage
+        : "Music could not be played. Tap the music button to try again.";
+
+    if (musicWidget) musicWidget.classList.add("has-error");
+    if (musicStatus) musicStatus.textContent = message;
+    musicControlButton?.setAttribute("aria-label", "Music unavailable. Tap to try again.");
+    if (musicControlButton) musicControlButton.title = "Music unavailable. Tap to try again.";
+}
+
+function playBackgroundMusic(isAutoplayAttempt = false) {
+    if (!backgroundMusic) return;
+
+    clearMusicError();
+    prepareMusicVolumeOutput();
+    cancelMusicFade();
+
+    if (backgroundMusic.paused) setMusicVolume(0);
+
+    let playRequest;
+    try {
+        // Call play() directly so the browser can apply its autoplay policy.
+        playRequest = backgroundMusic.play();
+    } catch (error) {
+        showMusicError(isAutoplayAttempt && error.name === "NotAllowedError"
+            ? "Autoplay was blocked. Tap Start or the music button to begin."
+            : undefined);
+        return;
+    }
+
+    const contextRequest = musicAudioContext?.resume();
+    Promise.all([Promise.resolve(playRequest), Promise.resolve(contextRequest)])
+        .then(() => {
+            if (backgroundMusic.paused) return;
+            setMusicControlState(true);
+            fadeMusicVolume(MUSIC_DEFAULT_VOLUME, 900);
+        })
+        .catch(error => {
+            showMusicError(isAutoplayAttempt && error.name === "NotAllowedError"
+                ? "Autoplay was blocked. Tap Start or the music button to begin."
+                : undefined);
+        });
+}
+
+function pauseBackgroundMusic() {
+    if (!backgroundMusic || backgroundMusic.paused) return;
+
+    fadeMusicVolume(0, 550, () => {
+        backgroundMusic.pause();
+        setMusicControlState(false);
+    });
+}
+
+backgroundMusic?.addEventListener("error", showMusicError);
+backgroundMusic?.addEventListener("pause", () => setMusicControlState(false));
+musicControlButton?.addEventListener("click", () => {
+    if (backgroundMusic?.paused) {
+        playBackgroundMusic();
+    } else {
+        pauseBackgroundMusic();
+    }
+});
+
+// Try autoplay on load. Browsers that require a gesture show a tap-to-start fallback.
+playBackgroundMusic(true);
 
 
 // ========================================
@@ -203,6 +588,7 @@ function showSection(sectionToShow, sectionToHide) {
 
 startButton.addEventListener("click", function () {
 
+    playBackgroundMusic();
     showSection(loveStorySection, welcomeSection);
 
 });
@@ -226,12 +612,12 @@ nextChapterButton.addEventListener("click", function () {
 const quizQuestions = [
 
     {
-        question: "Paano nagsimula ang pagkakakilala natin sa Facebook?",
+        question: "Paano tayo nagkachat dati?",
         options: [
-            "Siya ang unang nag-add sa akin at doon nagsimula ang pagkakakilala namin.",
-            "Ako ang unang nag-add at nag-message sa kanya.",
-            "Ipinakilala kami ng aming mga kaibigan.",
-            "Nagkakilala kami sa personal."
+            "Ikaw ang unang nag-add sa akin at doon nagsimula ang pagkakakilala natin.",
+            "Ako ang unang nag-add sayo at nag-message.",
+            "Pinakilala ka sakin ng isang kaibigan.",
+            "Nagkakilala tayo sa personal."
         ],
         answer: 1
     },
@@ -239,8 +625,8 @@ const quizQuestions = [
     {
         question: "Ano ang una kong impresyon sa'yo noong una tayong nagkita nang personal?",
         options: [
-            "Mahiyain, tahimik, at seryosa.",
-            "Maganda, sobra, mature, at independent.",
+            "Mahiyain, tahimik, at seryoso sa buhay.",
+            "Maganda sobra, mature, at independent.",
             "Masayahin, makulit, at palabiro.",
             "Simple, tahimik, at mysterious."
         ],
@@ -250,10 +636,10 @@ const quizQuestions = [
     {
         question: "Saan ang pinakaunang memorable date natin na hinding-hindi ko malilimutan?",
         options: [
-            "Sa mall.",
-            "Sa restaurant.",
-            "Sa Skydeck habang nagkakape.",
-            "Sa park."
+            "Sa Perya.",
+            "Sa Mcdo.",
+            "Sa Skydeck.",
+            "Sa Staycation."
         ],
         answer: 2
     },
@@ -261,7 +647,7 @@ const quizQuestions = [
     {
         question: "Ano ang isa sa mga bagay na pinaka-enjoy nating gawin kapag magkasama tayo?",
         options: [
-            "Manood ng sine.",
+            "Manood ng T.V.",
             "Maglaro ng online games.",
             "Mag-shopping.",
             "Kumain at magpakabusog."
@@ -273,9 +659,9 @@ const quizQuestions = [
         question: "Saang lugar ko sinabi sa'yo na gusto kitang ligawan?",
         options: [
             "Sa Skydeck.",
-            "Sa Diversion Road, Lucena City.",
-            "Sa isang coffee shop.",
-            "Sa bahay ninyo."
+            "Sa Diversion Road.",
+            "Sa Donut Park.",
+            "Sa 7/11."
         ],
         answer: 1
     }
@@ -388,19 +774,19 @@ function checkAnswer(selectedIndex) {
         score++;
 
         quizFeedback.textContent =
-            "Tama! Ang galing mo, naaalala mo ang alaala natin! ❦";
+            "Tama! Ang galing mo naman hon!";
 
     } else {
 
         quizFeedback.textContent =
-            "Hindi iyon ang tamang sagot, pero okay lang. Ang mahalaga, espesyal pa rin ang alaalang iyon sa atin. ♡";
+            "Mali, pero okay lang. Ang mahalaga, special pa rin satin yung memories na yon hihi ♡";
 
     }
 
     nextQuestionButton.textContent =
         currentQuestion === quizQuestions.length - 1
-            ? "Tingnan ang Resulta ♡"
-            : "Susunod na Tanong ♡";
+            ? "Result ♡"
+            : "Next Question ♡";
 
     nextQuestionButton.classList.remove("hidden");
 
@@ -443,22 +829,22 @@ function showQuizResult() {
     quizResult.classList.remove("hidden");
 
     finalScore.textContent =
-        `Nakuha mo ang ${score} sa ${quizQuestions.length} na tanong! ❦`;
+        `Nakuha mo ang ${score} sa ${quizQuestions.length} na tanong!`;
 
     if (score === 5) {
 
         finalMessage.textContent =
-            "Perfect score! Talagang kabisado mo ang mga alaala natin. Mahal na mahal kita! ❦";
+            "Perfect score! yieeeeee!!! mahal na mahal kita!";
 
     } else if (score >= 3) {
 
         finalMessage.textContent =
-            "Ang galing mo! Marami kang naaalalang espesyal na sandali natin. Marami pa tayong alaalang bubuuin. ♡";
+            "Ang galing mo hon! marami pa tayong memories na bubuoin. ♡";
 
     } else {
 
         finalMessage.textContent =
-            "Hindi man lahat ay naalala mo, walang quiz na makakasukat sa halaga mo sa akin. Gumawa pa tayo ng maraming alaala! ♡";
+            "It's okay kahit hindi perfect hon, i love youuuuu ♡";
 
     }
 
@@ -508,32 +894,32 @@ const memoryCards = [
     {
         symbol: "heart",
         illustration: "assets/illustrations/glass-heart.svg",
-        message: "Ikaw ang isa sa pinakamagandang nangyari sa buhay ko. ♡"
+        message: "kung may pinakamagandang nangyari sa buhay ko, ikaw yon. ♡"
     },
     {
         symbol: "letter",
         illustration: "assets/illustrations/love-envelope.svg",
-        message: "Bawat mensaheng natatanggap ko mula sa'yo ay nagpapasaya sa akin. ♡"
+        message: "hindi kompleto ang araw ko kapag wala ang mga message mo. ♡"
     },
     {
         symbol: "teddy",
         illustration: "assets/illustrations/teddy-bear.svg",
-        message: "Gusto kong maging pahinga mo sa mga araw na pagod ka na. ♡"
+        message: "gusto kong maging pahinga mo sa mga araw na pagod ka na. ♡"
     },
     {
         symbol: "flower",
         illustration: "assets/illustrations/pressed-flower.svg",
-        message: "Kasing-ganda ng bulaklak ang ngiti mo sa paningin ko. ♡"
+        message: "ahhh, yung smile mong walang kasing ganda. ♡"
     },
     {
         symbol: "puzzle",
         illustration: "assets/illustrations/puzzle-pieces.svg",
-        message: "Ikaw ang paborito kong bituin sa mundong ito. ♡"
+        message: "wala na akong mahihiling pa, maging healthy ka lang lagi at masaya. ♡"
     },
     {
         symbol: "bow",
         illustration: "assets/illustrations/satin-bow.svg",
-        message: "Ikaw ang pinakamagandang regalo na dumating sa buhay ko. ♡"
+        message: "hindi ako ang may birthday pero parang ako ang nakatanggap ng regalo, may ikaw ba naman sa buhay ko eh. ♡"
     }
 ];
 
@@ -617,6 +1003,11 @@ function createMemoryGame() {
 
         memoryGameGrid.appendChild(button);
     });
+
+    observeScrollRevealElements(
+        memoryGameGrid.querySelectorAll(".memory-card"),
+        "game-card-reveal"
+    );
 }
 
 
@@ -692,7 +1083,7 @@ function checkMemoryMatch() {
 function finishMemoryGame() {
     if (gameInstructions) {
         gameInstructions.textContent =
-            "Nahanap mo na ang lahat ng pares! Ang galing mo, love! ❦";
+            "at dahil nahanap mo lahat, may kiss ka sakin!";
     }
 
     if (gameComplete) {

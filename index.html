@@ -14,6 +14,7 @@
 <body>
 
     <div class="hearts-container" id="heartsContainer"></div>
+    <audio id="backgroundMusic" src="assets/music/background-music.mp3" preload="metadata" loop aria-hidden="true"></audio>
 
     <main class="welcome-screen">
 
@@ -23,19 +24,19 @@
             <div class="top-decoration">
                 <img class="illustration-art ribbon-art" src="assets/illustrations/satin-bow.svg" alt="" aria-hidden="true">
             </div>
-            <div class="bear">
-                <img class="illustration-art" src="assets/illustrations/teddy-bear.svg" alt="" aria-hidden="true">
+            <div class="bear teddy-bear-container">
+                <img class="illustration-art teddy-illustration" src="assets/illustrations/teddy-bear.svg" alt="" aria-hidden="true">
+                <img class="illustration-art heart-illustration welcome-heart" src="assets/illustrations/glass-heart.svg" alt="" aria-hidden="true">
             </div>
 
             <p class="small-text">
-                A SPECIAL LITTLE SURPRISE FOR YOU
+                A SPECIAL LITTLE SURPRISE JUST FOR KIMMY
             </p>
 
-            <h1>Hi, My Love! ♡</h1>
+            <h1>Hi, Hon! ♡</h1>
 
             <p class="description">
                 I made a little world just for you.
-                Filled with love, memories, and surprises.
             </p>
 
             <div class="pink-divider">✿ ✿ ✿</div>
@@ -49,9 +50,6 @@
                 <svg class="ui-icon" aria-hidden="true"><use href="assets/illustrations/interface-icons.svg#heart"></use></svg>
             </button>
 
-            <p class="footer-text">
-                Made with all my love, just for you ♡
-            </p>
 
         </section>
 
@@ -82,28 +80,28 @@
             <div class="memory-gallery">
 
                 <div class="memory-card">
-                    <div class="photo-placeholder"><img class="illustration-art" src="assets/illustrations/glass-heart.svg" alt="" aria-hidden="true"></div>
+                    <div class="photo-placeholder"><img class="photo-image" src="assets/images/pic1.jpg" alt="A favorite photo from the beginning of our love story"></div>
                     <h3>Our First Memory</h3>
-                    <p>Where our beautiful story began.</p>
+                    <p>Dito nagsimula ang love story nating dalawa.</p>
                 </div>
 
                 <div class="memory-card">
-                    <div class="photo-placeholder"><img class="illustration-art" src="assets/illustrations/pressed-flower.svg" alt="" aria-hidden="true"></div>
+                    <div class="photo-placeholder"><img class="photo-image" src="assets/images/pic2.jpg" alt="A treasured moment from our time together"></div>
                     <h3>My Favorite Moment</h3>
-                    <p>A memory I'll always treasure.</p>
+                    <p>Isa sa mga memories na hinding hindi ko makakalimutan.</p>
                 </div>
 
                 <div class="memory-card">
-                    <div class="photo-placeholder"><img class="illustration-art" src="assets/illustrations/satin-bow.svg" alt="" aria-hidden="true"></div>
+                    <div class="photo-placeholder"><img class="photo-image" src="assets/images/pic3.jpg" alt="A photo of us together"></div>
                     <h3>Us Together</h3>
-                    <p>My favorite place is beside you.</p>
+                    <p>At syempre ang paborito kong lugar ay sa tabi mo.</p>
                 </div>
 
             </div>
 
             <p class="story-ending">
                 And these are just a few of the
-                countless memories I want to make with you. ♡
+                countless memories I want to make with you hon. ♡
             </p>
 
             <button class="start-button" id="nextChapterButton">
@@ -112,7 +110,7 @@
             </button>
 
             <p class="footer-text">
-                To more memories with you, my love.
+                wag ka mag alala page 1 palang ito HAHAHAHA.
             </p>
 
         </section>
@@ -122,15 +120,15 @@
         <section class="welcome-card love-story hidden" id="reasonsSection">
 
             <div class="top-decoration">
-                <img class="illustration-art" src="assets/illustrations/glass-heart.svg" alt="" aria-hidden="true">
+                <img class="illustration-art heart-illustration" src="assets/illustrations/glass-heart.svg" alt="" aria-hidden="true">
             </div>
 
             <p class="small-text">CHAPTER 02 • A LITTLE REMINDER</p>
 
-            <h1>Why I Love You ♡</h1>
+            <h1>Bakit nga ba kita mahal? ♡</h1>
 
             <p class="description">
-                There are a million reasons why,
+                I have a million reasons why,
                 but here are just a few of them.
             </p>
 
@@ -139,37 +137,37 @@
             <div class="memory-gallery">
 
                 <div class="memory-card">
-                    <div class="photo-placeholder"><img class="illustration-art" src="assets/illustrations/glass-heart.svg" alt="" aria-hidden="true"></div>
+                    <div class="photo-placeholder"><img class="photo-image" src="assets/images/your_smile.jpg" alt="Your beautiful smile"></div>
                     <h3>Your Smile</h3>
                     <p>Because your smile makes my worst days better.</p>
                 </div>
 
                 <div class="memory-card">
-                    <div class="photo-placeholder"><img class="illustration-art" src="assets/illustrations/teddy-bear.svg" alt="" aria-hidden="true"></div>
+                    <div class="photo-placeholder"><img class="photo-image" src="assets/images/your_heart.jpg" alt="A photo that reminds me of your loving heart"></div>
                     <h3>Your Heart</h3>
                     <p>Because you have a beautiful and loving heart.</p>
                 </div>
 
                 <div class="memory-card">
-                    <div class="photo-placeholder"><img class="illustration-art" src="assets/illustrations/satin-bow.svg" alt="" aria-hidden="true"></div>
+                    <div class="photo-placeholder"><img class="photo-image" src="assets/images/your_personality.jpg" alt="A photo that captures your wonderful personality"></div>
                     <h3>Your Personality</h3>
                     <p>Because being yourself makes you so special.</p>
                 </div>
 
                 <div class="memory-card">
-                    <div class="photo-placeholder"><img class="illustration-art" src="assets/illustrations/pressed-flower.svg" alt="" aria-hidden="true"></div>
+                    <div class="photo-placeholder"><img class="photo-image" src="assets/images/your_kindness.jpg" alt="A photo that reminds me of your kindness"></div>
                     <h3>Your Kindness</h3>
                     <p>Because you make the world feel a little softer.</p>
                 </div>
 
                 <div class="memory-card">
-                    <div class="photo-placeholder"><img class="illustration-art" src="assets/illustrations/love-envelope.svg" alt="" aria-hidden="true"></div>
+                    <div class="photo-placeholder"><img class="photo-image" src="assets/images/being_with_you.jpg" alt="A happy moment spent together"></div>
                     <h3>Being With You</h3>
                     <p>Because even ordinary moments become special with you.</p>
                 </div>
 
                 <div class="memory-card">
-                    <div class="photo-placeholder"><img class="illustration-art" src="assets/illustrations/sparkles-petals.svg" alt="" aria-hidden="true"></div>
+                    <div class="photo-placeholder"><img class="photo-image" src="assets/images/simply_you.jpg" alt="A photo of you, just as you are"></div>
                     <h3>Simply You</h3>
                     <p>Because I don't need a reason to keep choosing you.</p>
                 </div>
@@ -202,11 +200,11 @@
 
             <p class="small-text">CHAPTER 03 • OUR LITTLE MEMORIES</p>
 
-            <h1>How Well Do You Remember Us? ♡</h1>
+            <h1>How well do you remember us? :P ♡</h1>
 
             <p class="description">
-                Subukan natin kung gaano mo naaalala
-                ang mga espesyal na sandali nating dalawa.
+                Subukan nga natin kung gaano mo naaalala
+                ang mga bagay na tayo lang ang nakakaalam.
             </p>
 
             <div class="pink-divider">✿ ✿ ✿</div>
@@ -218,7 +216,7 @@
             <div class="quiz-card">
 
                 <h2 id="questionText">
-                    Handa ka na bang balikan ang ating mga alaala?
+                    Ready ka na?
                 </h2>
 
                 <div class="quiz-options" id="quizOptions"></div>
@@ -233,7 +231,7 @@
 
             <div id="quizResult" class="hidden">
 
-                <h2>Natapos mo ang ating quiz! ❦</h2>
+                <h2>tapos mo na ang ating quiz!</h2>
 
                 <p id="finalScore"></p>
 
@@ -242,18 +240,18 @@
                 <div class="pink-divider">✿ ✿ ✿</div>
 
                 <p class="description">
-                    May isa pa akong gustong ibahagi sa'yo, my love. ♡
+                    May isa pa akong gustong i-share sa'yo, hon. ♡
                 </p>
 
                 <button class="start-button" id="nextToLetterButton">
-                    Basahin ang Aking Liham
+                    My Message
                     <svg class="ui-icon" aria-hidden="true"><use href="assets/illustrations/interface-icons.svg#mail"></use></svg>
                 </button>
 
             </div>
 
             <p class="footer-text">
-                Bawat alaala natin ay espesyal sa akin. ♡
+                I LOVE YOU SO MUUUUUCHHHHH... ♡
             </p>
 
         </section>
@@ -263,7 +261,7 @@
         <section class="welcome-card love-story hidden" id="letterSection">
 
             <div class="top-decoration">
-                <img class="illustration-art envelope-art" src="assets/illustrations/love-envelope.svg" alt="" aria-hidden="true">
+                <img class="illustration-art envelope-art envelope-illustration" src="assets/illustrations/love-envelope.svg" alt="" aria-hidden="true">
             </div>
 
             <p class="small-text">CHAPTER 04 • FROM MY HEART</p>
@@ -271,49 +269,48 @@
             <h1>A Little Letter for You ♡</h1>
 
             <p class="description">
-                May ilang bagay akong gustong sabihin sa'yo
-                na hindi kayang ipaliwanag ng simpleng mga salita.
+                May mga bagay akong gustong sabihin sa'yo
+                na hindi kayang ipaliwanag ng mga simpleng salita lang.
             </p>
 
             <div class="pink-divider">✿ ✿ ✿</div>
 
             <div class="love-letter">
 
-                <p>My Love, ♡</p>
+                <p>Honey ko, ♡</p>
 
                 <p>
-                    Hindi ko alam kung paano sisimulan ang liham na ito,
-                    dahil minsan pakiramdam ko ay kulang ang mga salita
-                    para ipaliwanag kung gaano ako kasaya na dumating ka
-                    sa buhay ko.
+                    honey kooo, happy monthsary sa atin, and advance happy birthday sa'yo! i just want to take this opportunity to remind you
+                    how much i love you and how grateful i am to have you in my life. i know we both have our own battles,
+                    personal man or even when it comes to our relationship. may mga days na we're both tired, may mga times na hindi natin
+                    agad naiintindihan ang isa't isa, and there might be moments na hindi magiging easy ang lahat between us. 
+                    but i want you to know na none of those things will ever make me love you less.
                 </p>
 
                 <p>
-                    Mula sa simpleng pagkakakilala natin hanggang sa
-                    mga alaalang unti-unti nating binubuo, bawat sandali
-                    kasama ka ay naging espesyal sa akin.
+                    i know we're not perfect, and I don't expect us to be. we will have misunderstandings, bad days, 
+                    and moments na pareho tayong nahihirapan. pero sana we never forget that we're on the same team.
+                    it's never supposed to be you against me. it's always supposed to be us against whatever life throws at us.
                 </p>
 
                 <p>
-                    Salamat dahil ikaw ay ikaw. Salamat sa pagmamahal,
-                    sa oras, sa pag-unawa, at sa mga simpleng bagay
-                    na ginagawa mong dahilan para ngumiti ako.
+                    i don't promise na i'll always get things right, but i promise that i'll keep trying. i'll keep learning
+                    how to understand you better, how to love you better, and how to be the person you can feel safe with. 
+                    i don't want you to feel like you have to be okay all the time just because you have me. you can be tired,
+                    you can have bad days, you can cry, you can tell me when something is bothering you. you don't always have  to be strong around me.
                 </p>
 
                 <p>
-                    Hindi ko maipapangakong magiging perpekto ang lahat,
-                    pero maipapangako kong pipiliin kitang mahalin,
-                    pahalagahan, at samahan sa bawat araw na darating.
+                    and please, never think na kapag dumating tayo sa difficult times, it means na things are
+                    falling apart or that i'm slowly giving up on us. i don't want to be someone who only 
+                    stays when things are easy. i want to be someone who stays, understands, and works things
+                    out with you even when things get difficult. iwant you to remember that no matter how many
+                    things we have to face individually and together, you're still the person I want to come home to.
+                    sa'yo lang ako uuwi at uuwi. mahal na mahal kitaaa, mwaaahhh!!!
                 </p>
 
                 <p>
-                    Sana sa bawat birthday mo ay maramdaman mo kung
-                    gaano ka kahalaga sa akin. Deserve mong maging masaya,
-                    mahalin, at alagaan.
-                </p>
-
-                <p>
-                    Happy Birthday, my love! Marami pa tayong
+                    Happy Birthday, hon! marami pa tayong
                     memories na bubuuin, adventures na susubukan,
                     at mga pangarap na sabay nating aabutin.
                 </p>
@@ -323,7 +320,7 @@
                 </p>
 
                 <p class="letter-signature">
-                    Forever yours, ♡
+                    Forever yours, Vaughn ♡
                 </p>
 
             </div>
@@ -331,7 +328,7 @@
             <div class="pink-divider">✿ ✿ ✿</div>
 
             <p class="story-ending">
-                And now, my love... there's one last surprise waiting for you. ✧
+                at ngayon hon... there's one last surprise waiting for you. ✧
             </p>
 
             <!-- TRANSITION TO FINAL GAME -->
@@ -340,7 +337,7 @@
             <div class="final-transition">
 
                 <div class="bear">
-                    <img class="illustration-art" src="assets/illustrations/pressed-flower.svg" alt="" aria-hidden="true">
+                    <img class="illustration-art flower-illustration" src="assets/illustrations/pressed-flower.svg" alt="" aria-hidden="true">
                 </div>
 
                 <p class="small-text">
@@ -350,13 +347,12 @@
                 <h2>Before the Final Surprise... ♡</h2>
 
                 <p class="description">
-                    Bago mo makuha ang huling sorpresa,
-                    balikan muna natin ang ilang alaala natin.
-                    May maliit pa akong challenge para sa'yo, my love!
+                    pero... bago mo makuha ang huling sorpresa,
+                    may maliit pa akong challenge para sa'yo, hon
                 </p>
 
                 <button class="start-button" id="startMemoryGameButton">
-                    Let's Make One More Memory
+                    Galingan mo ha :>
                     <svg class="ui-icon" aria-hidden="true"><use href="assets/illustrations/interface-icons.svg#next"></use></svg>
                 </button>
 
@@ -378,7 +374,7 @@
 
             <p class="description">
                 Hanapin ang lahat ng matching pairs
-                at tuklasin ang mga nakatagong mensahe ko para sa'yo!
+                para makita ang mga nakatagong mensahe ko para sa'yo!
             </p>
 
             <div class="pink-divider">✿ ✿ ✿</div>
@@ -449,13 +445,13 @@
                 <div id="giftReveal" class="gift-reveal hidden">
 
                     <div class="top-decoration">
-                        <img class="illustration-art" src="assets/illustrations/glass-heart.svg" alt="" aria-hidden="true">
+                        <img class="illustration-art heart-illustration" src="assets/illustrations/glass-heart.svg" alt="" aria-hidden="true">
                     </div>
 
-                    <h2>Surprise, My Love! ♡</h2>
+                    <h2>Surprise, Hon! ♡</h2>
 
                     <p>
-                        May isa pang espesyal na regalo
+                        May isa pang special gift
                         na naghihintay para sa'yo!
                     </p>
 
@@ -469,10 +465,10 @@
                         sobrang nagmamahal sa'yo.
                     </p>
 
-                    <h3>Happy Birthday, My Love! ♡</h3>
+                    <h3>Happy Birthday, Hon! ♡</h3>
 
                     <p>
-                        I love you, always and forever. ♡
+                        I love you, araw araw, palagi. ♡
                     </p>
 
                 </div>
@@ -483,6 +479,28 @@
         </section>
 
     </main>
+
+    <div class="music-widget" id="musicWidget">
+        <button
+            type="button"
+            id="musicControlButton"
+            class="music-control is-paused"
+            aria-label="Play background music"
+            aria-pressed="false"
+            title="Play background music"
+        >
+            <svg class="music-control-icon" viewBox="0 0 32 32" aria-hidden="true">
+                <g class="music-record">
+                    <circle cx="14" cy="16" r="10" fill="currentColor" opacity=".18"/>
+                    <circle cx="14" cy="16" r="7" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".8"/>
+                    <circle cx="14" cy="16" r="2.2" fill="currentColor"/>
+                </g>
+                <path class="music-note-mark" d="M22 10V4l6-1v10.2a2.7 2.7 0 1 1-1.5-2.4V6.8L23.5 7.3v5.5a2.7 2.7 0 1 1-1.5-2.4V10Z" fill="currentColor"/>
+                <path class="music-play-mark" d="m12 12 7 4-7 4z" fill="currentColor"/>
+            </svg>
+        </button>
+        <span class="music-status" id="musicStatus" role="status" aria-live="polite"></span>
+    </div>
 
     <script src="script.js"></script>
 
